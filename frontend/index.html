@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marvel Snap Cards</title>
+
+    <link rel="stylesheet" href="src/css/style-main.css">
+    <link rel="stylesheet" href="src/css/style-cards.css">
+    <link rel="stylesheet" href="src/css/style-card-info.css">
+    <link rel="stylesheet" href="src/css/style-search.css">
+    <link rel="stylesheet" href="src/css/style-card-info-animations.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dosis:wght@300;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <main>
+        <img src="images/MARVEL-SNAP-LOGO.png" alt="Marvel Snap Logo" width="500px" class="center">
+
+        <h1 id="title">Card Database</h1>
+
+        <a href="https://github.com/Zhukov2004/MarvelSnapApp" 
+            target="_blank" rel="noopener" 
+            class="github-corner" 
+            aria-label="View project on GitHub"
+        >
+            
+        </a>
+        
+        <div id="search-container">
+            <div id="search-field">
+                <input type="text" required>
+                <span>Search</span>
+            </div>
+    
+            <button id="filter-button" onclick="switchFilter()">
+                <img src="images/filter-symbol.png" alt="">
+            </button>
+        </div>
+
+        <div id="filter-container">
+
+            <div id="sort-container">
+                <h2>Sort By</h2>
+                <div id="radio-btn-container">
+                    <input type="radio" name="sort" id="name" value="name" checked>
+                    <label for="name" class="radio-item">Name</label>
+
+                    <input type="radio" name="sort" id="cost" value="cost">
+                    <label for="cost" class="radio-item">Cost</label>
+
+                    <input type="radio" name="sort" id="power" value="power">
+                    <label for="power" class="radio-item">Power</label>
+                </div>
+                <div id="sort-direction" onclick="rotateDirArrow()">
+                    <h3>&#x21E7;</h3>
+                </div>
+            </div>
+
+            <div id="cost-container">
+                <h3 class="heading">Cost</h3>
+                <input type="checkbox" id="cost-all" class="input-all" checked>
+                <label for="cost-all" class="all-button">ALL</label>
+                <div class="checkbox-container">
+                    <input type="checkbox" id="cost0" class="input-check" data-container="cost" data-value="0" checked>
+                    <label for="cost0" class="check">0</label>
+
+                    <input type="checkbox" id="cost1" class="input-check" data-container="cost" data-value="1" checked>
+                    <label for="cost1" class="check">1</label>
+
+                    <input type="checkbox" id="cost2" class="input-check" data-container="cost" data-value="2" checked>
+                    <label for="cost2" class="check">2</label>
+
+                    <input type="checkbox" id="cost3" class="input-check" data-container="cost" data-value="3" checked>
+                    <label for="cost3" class="check">3</label>
+
+                    <input type="checkbox" id="cost4" class="input-check" data-container="cost" data-value="4" checked>
+                    <label for="cost4" class="check">4</label>
+
+                    <input type="checkbox" id="cost5" class="input-check" data-container="cost" data-value="5" checked>
+                    <label for="cost5" class="check">5</label>
+
+                    <input type="checkbox" id="cost6" class="input-check" data-container="cost" data-value="6" checked>
+                    <label for="cost6" class="check">6+</label>
+                </div>
+            </div>
+
+            <div id="power-container">
+                <h2 class="heading">Power</h2>
+                <input type="checkbox" id="power-all" class="input-all" checked>
+                <label for="power-all" class="all-button">ALL</label>
+                <div class="checkbox-container">
+                    <input type="checkbox" id="power-" class="input-check" data-container="power" data-value="lt0" checked>
+                    <label for="power-" class="check">-</label>
+
+                    <input type="checkbox" id="power0" class="input-check" data-container="power" data-value="0" checked>
+                    <label for="power0" class="check">0</label>
+
+                    <input type="checkbox" id="power1" class="input-check" data-container="power" data-value="1" checked>
+                    <label for="power1" class="check">1</label>
+
+                    <input type="checkbox" id="power2" class="input-check" data-container="power" data-value="2" checked>
+                    <label for="power2" class="check">2</label>
+
+                    <input type="checkbox" id="power3" class="input-check" data-container="power" data-value="3" checked>
+                    <label for="power3" class="check">3</label>
+
+                    <input type="checkbox" id="power4" class="input-check" data-container="power" data-value="4" checked>
+                    <label for="power4" class="check">4</label>
+
+                    <input type="checkbox" id="power5" class="input-check" data-container="power" data-value="5" checked>
+                    <label for="power5" class="check">5</label>
+
+                    <input type="checkbox" id="power6" class="input-check" data-container="power" data-value="6" checked>
+                    <label for="power6" class="check">6</label>
+
+                    <input type="checkbox" id="power7" class="input-check" data-container="power" data-value="7" checked>
+                    <label for="power7" class="check">7</label>
+
+                    <input type="checkbox" id="power8" class="input-check" data-container="power" data-value="8" checked>
+                    <label for="power8" class="check">8</label>
+
+                    <input type="checkbox" id="power9" class="input-check" data-container="power" data-value="9" checked>
+                    <label for="power9" class="check">9</label>
+
+                    <input type="checkbox" id="power10" class="input-check" data-container="power" data-value="10" checked>
+                    <label for="power10" class="check">10</label>
+
+                    <input type="checkbox" id="power+" class="input-check" data-container="power" data-value="gt10" checked>
+                    <label for="power+" class="check">+</label>
+                </div>
+            </div>
+
+            <div id="ability-container">
+                <h2 class="heading">Ability</h2>
+                <input type="checkbox" id="ability-all" class="input-all" checked>
+                <label for="ability-all" class="all-button">ALL</label>
+                <div class="checkbox-container">
+                    <input type="checkbox" id="no-ability" class="input-check" data-container="ability" data-value="noAbility" checked>
+                    <label for="no-ability" class="check">No Ability</label>
+
+                    <input type="checkbox" id="ongoing" class="input-check" data-container="ability" data-value="ongoing" checked>
+                    <label for="ongoing" class="check">Ongoing</label>
+
+                    <input type="checkbox" id="other" class="input-check" data-container="ability" data-value="other" checked>
+                    <label for="other" class="check">Other</label>
+
+                    <input type="checkbox" id="on-reveal" class="input-check" data-container="ability" data-value="onReveal" checked>
+                    <label for="on-reveal" class="check">On Reveal</label>
+
+                    <input type="checkbox" id="activate" class="input-check" data-container="ability" data-value="activate" checked>
+                    <label for="activate" class="check">Activate</label>
+
+                    <input type="checkbox" id="game-start" class="input-check" data-container="ability" data-value="gameStart" checked>
+                    <label for="game-start" class="check">Game Start</label>
+
+                    <input type="checkbox" id="end-of-turn" class="input-check" data-container="ability" data-value="endOfTurn" checked>
+                    <label for="end-of-turn" class="check">End of Turn</label>
+                </div>
+            </div>
+
+            <div id="status-container">
+                <h2 class="heading">Status</h2>
+                <input type="checkbox" id="status-all" class="input-all" checked>
+                <label for="status-all" class="all-button">ALL</label>
+                <div class="checkbox-container">
+                    <input type="checkbox" id="released" class="input-check" data-container="status" data-value="released" checked>
+                    <label for="released" class="check">Released</label>
+
+                    <input type="checkbox" id="unreleased" class="input-check" data-container="status" data-value="unreleased" checked>
+                    <label for="unreleased" class="check">Unreleased</label>
+                </div>
+            </div>
+
+            <button id="apply-button" onclick="applyFilter(false)">Apply Filter</button>
+            <div id="filter-warning">
+                <p>At least one value must be selected in each of the four categories!</p>
+            </div>
+        </div>
+
+        <div id="cards-container">
+
+            <div id="server-issue-message">
+                <h2>Server Issues</h2>
+                <h3>The servers think they can give us a time-out, but we've got a team of Avengers ready to assemble and bring them back online!</h3>
+                <h4>Cards may not be up to date and the search / filter functionality will not work</h4>
+            </div>
+
+            <div id="no-results-message">
+                <h2>No Search Results</h2>
+                <h3>Hulk tried smashing the search button, but it seems even he couldn't find the results this time. Keep calm and search on!</h3>
+            </div>
+            
+            <div id="card-list">
+                <!-- Cards will be shown here after receiving them from backend  -->
+            </div>
+            
+        </div>
+
+        <h2 id="card-count"><span>0</span> &nbsp;&nbsp; / &nbsp;&nbsp; <span>0</span> &nbsp;&nbsp; Cards</h2>
+        
+        
+    </main>
+
+    <div id="card-information-background" onclick="turnOffCardInformation()">
+        <div id="prev-card-button" class="prev-next-card-buttons arrow-button-not-hover" onclick="clickNextCardButton('left')">
+            <div>&#8249;</div>
+        </div>
+        <div id="card-information-container">
+            <div id="big-card-image">
+                <div id="variant-button-container">
+                    <div onclick="clickNextVariantButton('up')" id="next-variant-button" class="arrow-button-not-hover">&#8249;</div>
+                    <div onclick="clickNextVariantButton('down')" id="prev-variant-button" class="arrow-button-not-hover">&#8249;</div>
+                </div>
+                <img src="" alt="" class="current">
+                <img src="" alt="" class="next">
+
+                <div class="radial-light"></div>
+            </div>
+
+            <div id="name-and-description">
+                <h2 id="big-card-name"></h2>
+                <div id="big-card-description"></div>
+            </div>
+        </div>
+        <div id="next-card-button" class="prev-next-card-buttons arrow-button-not-hover" onclick="clickNextCardButton('right')">
+            <div>&#8250;</div>
+        </div>
+    </div>
+
+    <script src="src/globals.js" defer></script>
+    <script src="src/utils.js" defer></script>
+    <script src="src/cardUI.js" defer></script>
+    <script src="src/cards.js" defer></script>
+    <script src="src/filter.js" defer></script>
+    <script src="src/queryParams.js" defer></script>
+    <script src="src/events.js" defer></script>
+    <script src="src/main.js" defer></script>
+</body>
+</html>
